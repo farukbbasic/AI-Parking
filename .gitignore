@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.env
+
+# Training artefacts
+training/data/
+training/runs/
+
+# Model weights (checked in manually after training)
+backend/models/*.pt
+!backend/models/.gitkeep
+
+# Outputs
+outputs/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Docker
+*.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

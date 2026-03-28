@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+
+  # ── FastAPI inference server ─────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sp_backend
+    restart: unless-stopped
+    volumes:
+      # Persist annotated output images
+      - ./outputs:/app/outputs
+      # Mount your trained model weight here:
+      #   copy runs/pklot/weights/best.pt → ./backend/models/best.pt
+      #   then rebuild or mount the folder below
+      - ./backend/models:/app/models:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"     # expose directly for local dev / testing
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── React + Nginx frontend ───────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sp_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  outputs:
